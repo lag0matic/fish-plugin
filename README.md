@@ -14,16 +14,17 @@ No changes to COVAS or Elite Dangerous, and no extra Python packages.
    into its profile's plugins folder. On Windows the usual
    location is `%APPDATA%\com.covas-next.ui\plugins`. Confirm that
    `plugins\FishTTSPlugin\manifest.json` exists, with no extra nested folder.
-2. Give COVAS access to your own Fish API key through the `FISH_API_KEY`
-   environment variable. On Windows, set it as a user environment variable
-   and fully restart COVAS. Never put a key in the plugin files or a character
-   prompt. This provider does not fall back to the free Fish model.
-3. Select **Fish Audio S3 Pro (paid, low latency)** as your TTS provider.
-   In its provider settings, enter your own Fish Audio reference voice ID.
-   Leave gain and lead-in at their defaults as a starting point.
-4. Optional: paste [FISH_PROMPT.md](FISH_PROMPT.md) into a Fish-specific
+2. Select **Fish Audio S3 Pro (paid, low latency)** as your TTS provider.
+   In its provider settings, enter your **Fish Audio API Key** and **Fish voice ID**.
+   Leave gain and lead-in at their defaults as a starting point. This provider
+   does not fall back to the free Fish model.
+3. Optional: paste [FISH_PROMPT.md](FISH_PROMPT.md) into a Fish-specific
    character prompt. Replace any conflicting delivery and cue instructions.
    The plugin does not edit prompts automatically.
+
+The key is masked on screen and saved in your local COVAS configuration.
+Do not share that configuration. If you prefer an environment variable, leave
+the field blank and use `FISH_API_KEY` as before.
 
 On stock COVAS, expressive tags can still appear in chat or overlay text.
 That does not prevent Fish from performing them. To switch back, select your

@@ -62,6 +62,7 @@ class MiddleFilter:
 class FishTTSModel(TTSModel):
     def __init__(self, settings):
         super().__init__(MODEL, provider_name="Fish Audio S3 Pro")
+        self.api_key = str(settings.get("api_key") or "").strip()
         self.gain_db = max(-20.0, min(0.0, float(settings.get("gain_db", DEFAULT_GAIN_DB))))
         self.lead_ms = max(0, min(300, int(settings.get("lead_ms", 200))))
         self.voice_id = str(settings.get("reference_id") or "").strip()
@@ -70,9 +71,9 @@ class FishTTSModel(TTSModel):
         prepared = prepare_text(text)
         if not prepared:
             return
-        key = os.environ.get("FISH_API_KEY", "").strip()
+        key = self.api_key or os.environ.get("FISH_API_KEY", "").strip()
         if not key:
-            raise RuntimeError("Set FISH_API_KEY and restart COVAS.")
+            raise RuntimeError("Enter a Fish Audio API key in TTS provider settings or set FISH_API_KEY.")
         if not self.voice_id:
             raise RuntimeError("Set a Fish Audio reference voice ID in TTS settings.")
         request = Request(
@@ -116,6 +117,9 @@ class FishTTSPlugin(PluginBase):
         self.model_providers = [ModelProviderDefinition(
             kind="tts", id=PROVIDER, label="Fish Audio S3 Pro (paid, low latency)",
             settings_config=[SettingsGrid(key="settings", label="Settings", fields=[
+                TextSetting(key="api_key", label="Fish Audio API Key", type="text",
+                            readonly=False, placeholder="Enter your Fish Audio API key",
+                            default_value="", max_length=256, min_length=None, hidden=True),
                 TextSetting(key="reference_id", label="Fish voice ID", type="text",
                             readonly=False, placeholder="Enter your Fish Audio reference voice ID",
                             default_value="", max_length=160, min_length=None, hidden=False),

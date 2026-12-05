@@ -1,7 +1,7 @@
 {
   "guid": "dd864eb9-fec3-4f39-b1a8-9cbaf11b95e8",
   "name": "Fish Audio S3 Pro",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "Streams Fish Audio S3 Pro in low-latency mode.",
   "entrypoint": "FishTTS.py"
 }
